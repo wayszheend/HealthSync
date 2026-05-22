@@ -20,9 +20,13 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-// Include database and auth
+// Include database, auth, and env loader
 include_once '../../config/database.php';
 include_once '../../middleware/auth.php';
+include_once '../../config/env.php';
+
+// Load .env file from root
+loadEnv(__DIR__ . '/../../../.env');
 
 $database = new Database();
 $conn = $database->getConnection();
